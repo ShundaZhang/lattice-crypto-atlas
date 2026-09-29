@@ -1,4 +1,5 @@
 "use strict";
+const zh = document.documentElement.lang.startsWith("zh");
 
 const svgNS = "http://www.w3.org/2000/svg";
 
@@ -69,12 +70,12 @@ function initNoiseExplorer() {
     const distanceZero = modularDistance(phase, 0);
     const distanceOne = modularDistance(phase, centerOne);
     const decoded = distanceOne < distanceZero ? 1 : 0;
-    const outcome = decoded === bit ? "正确" : "解码错误";
+    const outcome = decoded === bit ? (zh ? "正确" : "correct") : (zh ? "解码错误" : "decoding error");
     document.getElementById("noise-value").value = noise > 0 ? "+" + noise : String(noise);
     document.getElementById("phase-label").textContent = String(phase);
     marker.style.left = String(phase / 16 * 99) + "%";
-    document.getElementById("noise-readout").textContent = "phase=(" + center + (noise < 0 ? "" : "+") + noise + ") mod 17 = " + phase + " → 解出 bit " + decoded + "，" + outcome;
-    marker.setAttribute("aria-label", "phase 为 " + phase + "，" + outcome);
+    document.getElementById("noise-readout").textContent = "phase=(" + center + (noise < 0 ? "" : "+") + noise + ") mod 17 = " + phase + (zh ? " → 解出 bit " : " → decoded bit ") + decoded + (zh ? "，" : ", ") + outcome;
+    marker.setAttribute("aria-label", (zh ? "phase 为 " : "phase is ") + phase + (zh ? "，" : ", ") + outcome);
   }
   buttons.forEach(button => button.addEventListener("click", () => {
     bit = Number(button.dataset.bit);
