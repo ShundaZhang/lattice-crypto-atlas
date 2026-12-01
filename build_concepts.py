@@ -36,6 +36,8 @@ def build():
    title='See module lattices, NTRU and LLL in concrete pictures';desc='Coordinate-based lattice figures, adapted discussion diagrams, checked toy calculations and real key layouts.';labels=['Module public and private keys','NTRU geometry','LLL worked example']
   block='<section class="section white"><div class="container"><div class="section-head"><div><span class="eyebrow kicker">VISUAL CONCEPTS</span><h2>'+title+'</h2></div><p>'+desc+'</p></div><div class="actions">'+''.join('<a class="button dark" href="learn'+suffix+'.html#'+anchor+'">'+label+'</a>' for anchor,label in zip(['module-keys','ntru','lll-worked'],labels))+'</div></div></section>'
   s=s.replace('</main>',mark('home',block)+'</main>');home.write_text(s)
+ from build_glossary import build as build_glossary
+ build_glossary()
  print('Built EN/中文 concept extensions: 11 figures/language, 4 adapted source layouts, 7 computed teaching diagrams')
 
 if __name__=='__main__':build()

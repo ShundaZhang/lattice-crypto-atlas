@@ -52,3 +52,16 @@ python3 toy_models.py
 base static pages. `toy_models.py` is a public, exact, tiny teaching computation,
 not production cryptography or a general-purpose optimized LLL implementation.
 Real standards, sampling, encodings and errata must be read separately.
+
+## Abbreviations and notation (2026-12-01)
+
+`glossary.html` / `glossary.zh.html` provide 43 bilingual abbreviations or names,
+9 notation entries, related lesson links, and local keyword search. All terms
+remain visible without JavaScript. The glossary is linked from every main
+navigation; language switching preserves the corresponding reference page.
+Names such as NTRU are not assigned invented expansions, and the reference is
+not a standardization-status tracker.
+
+Edit `glossary_data.py` and run `python3 -B build_glossary.py`, or rebuild all
+concept additions with `python3 -B build_concepts.py`. Verify with
+`python3 -B check_glossary.py` as well as the existing navigation/concept checks.

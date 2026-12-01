@@ -11,3 +11,7 @@
 @media (max-width: 400px) {
   #atlas-langbar { padding-left: 8px; padding-right: 8px; }
 }
+
+/* Keep the glossary entry visible without pushing the header outside the viewport. */
+.site-header { height:auto; min-height:76px; padding-top:14px; padding-bottom:14px; gap:18px; }
+.site-nav { flex-wrap:wrap; row-gap:10px; }
