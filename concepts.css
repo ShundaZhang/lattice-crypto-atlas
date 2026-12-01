@@ -1,0 +1,24 @@
+/* New concept lessons only; retain the atlas's established layout and palette. */
+.cc-content,.cc-extension{font-size:16px;line-height:1.9;min-width:0}
+.cc-content>p,.cc-extension>p{color:#484c4a;max-width:850px}
+.cc-figure{margin:28px 0;border:1px solid #cbd7cd;border-radius:10px;background:#fff;overflow:hidden}
+.cc-figure>a{display:block}.cc-figure img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain}
+.cc-figure figcaption{padding:16px 20px;color:#52615b;font-size:14px;line-height:1.8}
+.cc-figure figcaption strong{color:#30213b}.cc-figure figcaption span{display:block;margin-top:6px}
+.cc-equation{padding:16px 20px;background:#eaf2df;border-left:3px solid #417d78;border-radius:7px;margin:20px 0;min-width:0}
+.cc-equation p{margin:9px 0 0;font-size:15px;color:#4a5d50;line-height:1.85}
+.cc-math-scroll{overflow:auto;max-width:100%;padding:8px 0}
+.cc-math-scroll math{font-family:"STIX Two Math","Cambria Math",math;font-size:1.2rem;min-width:max-content;margin:0 auto}
+.cc-math-scroll mtd{padding:3px 12px}
+.cc-table{max-width:100%;overflow:auto;margin:20px 0;border:1px solid #cbd7cd}
+.cc-table table{border-collapse:collapse;width:100%;min-width:570px;background:#fff;font-size:15px;line-height:1.8}
+.cc-table th,.cc-table td{text-align:left;padding:12px 15px;border-bottom:1px solid #d6dfd5;vertical-align:top}
+.cc-table th{background:#30213b;color:#fff}.cc-table tr:last-child td{border-bottom:0}
+.cc-code{max-width:100%;overflow:auto;padding:20px;background:#24192c;color:#eef3df;font-size:14px;line-height:1.75;white-space:pre}
+.cc-sources{font-size:14px;color:#417d78;overflow-wrap:anywhere}.cc-sources a{font-weight:700}
+.cc-notice{margin:20px 0}.cc-content h3,.cc-extension h3{scroll-margin-top:65px}
+@media(max-width:650px){.cc-content,.cc-extension{font-size:16px}.cc-equation{padding:14px}.cc-figure figcaption{padding:13px 15px}.cc-math-scroll math{font-size:1.1rem}}
+/* Let the reading grid shrink; wide math and tables scroll inside their own boxes. */
+.reading>div{min-width:0}
+.cc-content,.cc-extension{overflow-wrap:anywhere}
+@media(max-width:900px){.reading{grid-template-columns:minmax(0,1fr)}}
