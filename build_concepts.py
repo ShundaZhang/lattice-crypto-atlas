@@ -8,6 +8,19 @@ ROOT=Path(__file__).resolve().parent
 def clear(s):return re.sub(r'<!-- CONCEPTS:[^>]*:START -->[\s\S]*?<!-- CONCEPTS:[^>]*:END -->','',s)
 def mark(name,body):return '<!-- CONCEPTS:'+name+':START -->'+body+'<!-- CONCEPTS:'+name+':END -->'
 
+def number_chapters(s):
+ # Use one chapter order for the reading index and the matching article labels.
+ order=('math','geometry','hardness','reduction','lwe','module','ntru','schemes','beyond')
+ def index(match):
+  body=match[0]
+  for number,ident in enumerate(order,1):
+   body=re.sub(r'(<a href="#'+ident+r'">)(?:\d+ / )?([^<]+)',lambda m:m[1]+f'{number:02} / '+m[2],body)
+  return body
+ s=re.sub(r'<nav[^>]*class="reading-nav".*?</nav>',index,s,flags=re.S)
+ for number,ident in enumerate(order,1):
+  s=re.sub(r'(<article class="chapter(?: cc-extension)?" id="'+ident+r'"><span class="chapter-number">)(?:\d+ / )?',lambda m:m[1]+f'{number:02} / ',s)
+ return s
+
 def build():
  generate(ROOT)
  from concepts_content import sections
@@ -22,6 +35,7 @@ def build():
   for match in reversed(list(re.finditer(r'<a href="#module">[^<]*</a>',s))):
    label='NTRU 图解' if zh else 'NTRU geometry'
    s=s[:match.end()]+mark('navigation','<a href="#ntru">'+label+'</a>')+s[match.end():]
+  s=number_chapters(s)
   style='<link rel="stylesheet" href="concepts.css?v='+sha256((ROOT/'concepts.css').read_bytes()).hexdigest()[:12]+'">'
   s=s.replace('</head>',mark('style',style)+'</head>')
   old='内容核对 · 2026.09.24' if zh else 'Content check · 2026.09.24'

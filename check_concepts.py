@@ -35,6 +35,13 @@ for suffix in ('','.zh'):
  assert len(p.images)==11 and text.count('<article')==9
  for ident in ('lll-worked','lll-gso','lll-trace','module-keys','module-worked','ntru','ntru-polynomials','ntru-falcon','encoded-keys','sis-collision'):assert ident in p.ids
  assert text.count('点击图片查看完整大图。' if suffix else 'Open the image for full size.')==11
+ # New chapters must never leave an unnumbered or duplicate reading-index entry.
+ index=re.search(r'<nav[^>]*class="reading-nav".*?</nav>',text,re.S)[0]
+ entries=re.findall(r'<a href="#([^"]+)">(\d{2}) / [^<]+</a>',index)
+ order=['math','geometry','hardness','reduction','lwe','module','ntru','schemes','beyond']
+ assert entries==[(ident,f'{i:02}') for i,ident in enumerate(order,1)],(suffix,entries)
+ labels=re.findall(r'<article class="chapter(?: cc-extension)?" id="([^"]+)"><span class="chapter-number">(\d{2}) / ',text)
+ assert labels==entries,(suffix,'article/index numbering mismatch')
  maths=re.findall(r'<math\b.*?</math>',text,re.S)
  assert len(maths)>=15
  for x in maths:
